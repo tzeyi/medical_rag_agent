@@ -1,0 +1,57 @@
+# Phase 0: `up -d es postgres redis`. Phase 5: `up -d --build` (adds api replicas + nginx).
+services:
+  es:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.17.4  # bump to latest 8.x
+    environment:
+      - discovery.type=single-node
+      - xpack.security.enabled=false   # local dev only; enable TLS/auth in any real deployment
+      - ES_JAVA_OPTS=-Xms1g -Xmx1g
+    ports: ["9200:9200"]
+    volumes: [esdata:/usr/share/elasticsearch/data]
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fs localhost:9200/_cluster/health || exit 1"]
+      interval: 10s
+      retries: 12
+
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: carecompass
+      POSTGRES_PASSWORD: carecompass
+      POSTGRES_DB: carecompass
+    ports: ["5432:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U carecompass"]
+      interval: 5s
+      retries: 10
+
+  redis:
+    image: redis/redis-stack-server:latest   # includes the search module needed by RedisVL
+    ports: ["6379:6379"]
+
+  # ---------- Phase 5 ----------
+  api:
+    build: { context: .., dockerfile: infra/Dockerfile }
+    env_file: ../.env
+    environment:
+      ES_URL: http://es:9200
+      POSTGRES_DSN: postgresql://carecompass:carecompass@postgres:5432/carecompass
+      REDIS_URL: redis://redis:6379/0
+    deploy: { replicas: 3 }
+    depends_on:
+      es: { condition: service_healthy }
+      postgres: { condition: service_healthy }
+      redis: { condition: service_started }
+    profiles: ["scale"]
+
+  nginx:
+    image: nginx:1.27-alpine
+    volumes: [./nginx.conf:/etc/nginx/nginx.conf:ro]
+    ports: ["8080:80"]
+    depends_on: [api]
+    profiles: ["scale"]
+
+volumes:
+  esdata:
+  pgdata:

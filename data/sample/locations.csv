@@ -1,0 +1,4 @@
+clinic_id,name,city,address,phone,hours,parking,insurance_accepted
+C01,Northwind Health Springfield,Springfield,"100 Main St, Springfield",555-0100,Mon-Fri 8:00-18:00; Sat 9:00-13:00,Free garage on Elm St (validate at front desk),Medicare;Medicaid;BluePeak;Harbor Mutual
+C02,Northwind Health Riverside,Riverside,"42 River Rd, Riverside",555-0142,Mon-Fri 7:30-19:00,Surface lot; 2 hours free,Medicare;BluePeak;Harbor Mutual
+C03,Northwind Health Heart & Lung Center,Lakeview,"9 Lakeview Ave, Lakeview",555-0199,Mon-Fri 8:00-17:00,Paid garage ($5/day),Medicare;Medicaid;BluePeak

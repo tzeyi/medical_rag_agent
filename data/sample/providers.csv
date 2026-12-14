@@ -1,0 +1,13 @@
+provider_id,name,specialty,clinic_id,languages,accepting_new_patients,telehealth
+P001,Dr. Asha Patel,Dermatology,C01,English;Gujarati,true,true
+P002,Dr. Marcus Lee,Family Medicine,C01,English;Korean,true,true
+P003,Dr. Sofia Ramirez,Pediatrics,C02,English;Spanish,true,false
+P004,Dr. Daniel Okafor,Cardiology,C03,English,false,true
+P005,Dr. Mei Chen,Endocrinology,C03,English;Mandarin,true,true
+P006,Dr. Lucas Moreau,Orthopedics,C02,English;French,true,false
+P007,Dr. Hannah Schmidt,Psychiatry,C01,English;German,true,true
+P008,Dr. Omar Haddad,Pulmonology,C03,English;Arabic,true,false
+P009,Dr. Grace Kim,Obstetrics & Gynecology,C02,English;Korean,true,true
+P010,Dr. Ethan Brooks,Family Medicine,C02,English;Spanish,true,true
+P011,Dr. Priya Nair,Pediatrics,C01,English;Malayalam;Hindi,false,true
+P012,Dr. Samuel Johnson,Internal Medicine,C03,English,true,true

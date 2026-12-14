@@ -1,0 +1,17 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+data/raw/
+data/processed/
+.chainlit/
+.files/
+
+# Learning Markdowns
+CLAUDE.md
+docs/LEARNING_GUIDE.md
+docs/USE_CASES.md
+docs/ROLE_RESEARCH.md
