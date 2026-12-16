@@ -3,7 +3,7 @@
 ## Status
 | Phase | Status | Notes |
 |---|---|---|
-| 0 Setup | ⬜ | |
+| 0 Setup | ✅ | Infra, config, LLM factory, tracing |
 | 1 UI + RAG agent | ⬜ | |
 | 2 Ingestion pipeline | ⬜ | |
 | 3 Evaluation | ⬜ | |
@@ -11,9 +11,11 @@
 | 5 Load balancing + sessions | ⬜ | |
 | 6 Hardening (stretch) | ⬜ | |
 
-## Decisions (mini-ADRs)
-<!-- ### ADR-001: Router + specialist sub-agents instead of a single ReAct agent
-Context / Decision / Consequences -->
+## Phase notes
+
+### Phase 0: Setup
+- Config in one typed `Settings` class; `get_chat_model()` returns `BaseChatModel`, so swapping Groq ↔ Ollama ↔ Claude is a `.env` change (no vendor lock-in).
+- Interview: *hosted vs. self-hosted LLM in healthcare?* Hosted is faster and stronger but data leaves your boundary (needs a BAA); self-hosted is private but slower and weaker.
 
 ## Experiment results
 | Experiment | hit@5 | correctness | groundedness | p95 latency | cost/q | Notes |

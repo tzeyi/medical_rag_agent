@@ -3,7 +3,7 @@
 A customer-facing healthcare RAG + agent assistant for a fictional hospital
 It's a hands-on learning project for building production-grade GenAI systems.
 
-**Stack:** LangChain · LangGraph (Postgres memory) · Claude · Elasticsearch (hybrid search) · Redis (semantic cache) ·
+**Stack:** LangChain · LangGraph (Postgres memory) · Groq-hosted Llama (swappable to local Ollama or Claude) · Ollama embeddings · Elasticsearch (hybrid search) · Redis (semantic cache) ·
 FastAPI · Chainlit · Nginx · LangSmith (tracing + evals) · Docker Compose
 
 - 📚 [Data sources](docs/DATA_SOURCES.md)

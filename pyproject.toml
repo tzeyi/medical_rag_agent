@@ -27,6 +27,8 @@ dependencies = [
   "trafilatura",
   "pymupdf4llm",
   "tiktoken",
+  "langchain-groq>=1.2.1",
+  "langchain-ollama>=1.2.0",
 ]
 
 [project.optional-dependencies]
@@ -35,7 +37,14 @@ rerank = ["sentence-transformers"]
 guardrails = ["presidio-analyzer", "presidio-anonymizer"]
 
 [dependency-groups]
-dev = ["pytest", "pytest-asyncio", "ruff", "mypy", "pre-commit", "locust"]
+dev = [
+    "pytest",
+    "pytest-asyncio",
+    "ruff",
+    "mypy",
+    "locust",
+    "pre-commit>=4.7.0",
+]
 
 [build-system]
 requires = ["hatchling"]
@@ -49,12 +58,17 @@ line-length = 100
 target-version = "py312"
 
 [tool.ruff.lint]
-select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
+# E/F: errors and pyflakes, I: import sorting, B: common bugs, UP: modern Python syntax
+select = ["E", "F", "I", "B", "UP"]
 
 [tool.mypy]
-strict = true
+# Practical, not strict: your own functions must be typed; third-party gaps are ignored.
 files = ["src"]
 plugins = ["pydantic.mypy"]
+disallow_untyped_defs = true
+check_untyped_defs = true
+warn_return_any = true
+ignore_missing_imports = true
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
