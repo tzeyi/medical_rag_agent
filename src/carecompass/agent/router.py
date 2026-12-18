@@ -7,7 +7,7 @@ from pydantic import BaseModel, Field
 from carecompass.agent.state import AgentState, Route
 from carecompass.llm import get_chat_model
 
-ROUTER_PROMPT = (Path(__file__).parent / " prompts" / "router.md").read_text()
+ROUTER_PROMPT = (Path(__file__).parent / "prompts" / "router.md").read_text()
 
 
 class RouteDecision(BaseModel):
