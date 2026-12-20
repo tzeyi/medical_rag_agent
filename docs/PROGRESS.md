@@ -4,7 +4,7 @@
 | Phase | Status | Notes |
 |---|---|---|
 | 0 Setup | ✅ | Infra, config, LLM factory, tracing |
-| 1 UI + RAG agent | ⬜ | |
+| 1 UI + RAG agent | 🟡 | KB, router, RAG, booking agent |
 | 2 Ingestion pipeline | ⬜ | |
 | 3 Evaluation | ⬜ | |
 | 4 Caching | ⬜ | |
@@ -18,8 +18,12 @@
 - Interview: *hosted vs. self-hosted LLM in healthcare?* Hosted is faster and stronger but data leaves your boundary (needs a BAA); self-hosted is private but slower and weaker.
 
 ### Phase 1: UI + RAG agent
-- Hybrid search: **BM25** (improved TF-IDF on an inverted index built at index time, no embeddings) catches exact terms like "A1C"; **kNN** on embeddings catches meaning ("sugar" ≈ "glucose").
-- **RRF** merges the two lists by rank, `1/(60 + rank)` summed, because BM25 and cosine scores aren't on the same scale.
+**Flow:** `safety_check` → `router` → `rag_answer` | `care_navigator` | `escalate` | `out_of_scope`
+- **`safety_check`:** regex, runs before any LLM. Deterministic, can't be prompt-injected; favours recall.
+- **`router`:** fast LLM + structured output (`RouteDecision`), last 6 messages only.
+- **`rag_answer`:** hybrid search (BM25 for exact terms + kNN for meaning, fused by **RRF** on rank) over alias `kb_current`; answers only from numbered sources; sources + disclaimer added in code.
+- **`care_navigator`:** `create_agent` with thin tools over services (find doctor, list slots, book, cancel); `interrupt()` confirms every booking/cancel; idempotency key + `UNIQUE(slot_id)` block double-booking.
+- **Interview:** *how do you stop an agent doing harm?* Deterministic checks first, narrow tools, human confirmation, rules enforced in services/DB.
 
 ## Experiment results
 | Experiment | hit@5 | correctness | groundedness | p95 latency | cost/q | Notes |

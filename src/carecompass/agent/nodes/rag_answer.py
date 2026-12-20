@@ -44,6 +44,8 @@ def rag_answer_node(state: AgentState) -> dict[str, Any]:
 
     # Answer only from the numbered sources
     system = SystemMessage(content=PROMPT.format(context=format_context(docs)))
+
+    # Invoke model
     answer = get_chat_model("answer").invoke([system, HumanMessage(content=question)])
 
     # Final parsed output with sources + disclaimer
